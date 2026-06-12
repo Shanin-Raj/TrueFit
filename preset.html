@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  
+  <title>Preset Manager | TRUE FIT Precision Engineered</title>
+  <meta name="description" content="Management Preset Dashboard for TRUE FIT product database curation."/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet"/>
+
+  <style>
+    /* Management Access Gate Overlay */
+    .auth-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(15px);
+      z-index: 10000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .auth-modal {
+      width: 100%;
+      max-width: 440px;
+      background: #111;
+      padding: 48px;
+      border: 1px solid var(--color-electric-blue);
+      text-align: center;
+      color: white;
+    }
+    .auth-modal input {
+      width: 100%;
+      padding: 16px;
+      background: #000;
+      border: 1px solid #333;
+      color: white;
+      margin-bottom: 24px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-align: center;
+      outline: none;
+    }
+    .auth-modal input:focus {
+      border-color: var(--color-electric-blue);
+    }
+
+    /* Preset Page Layout */
+    .preset-container {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 80vh;
+      border-top: 1px solid var(--color-surface-container);
+    }
+
+    /* Sidebar Styling */
+    .preset-sidebar {
+      background: var(--color-background-alt);
+      border-right: 1px solid var(--color-surface-container);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      height: calc(100vh - 72px);
+      position: sticky;
+      top: 72px;
+    }
+    .preset-sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--color-surface-container);
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .btn-create-new {
+      width: 100%;
+      padding: 16px;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+    .btn-create-new:hover {
+      background: var(--color-electric-blue);
+    }
+    .product-list-items {
+      display: flex;
+      flex-direction: column;
+    }
+    .preset-prod-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--color-surface-container);
+      cursor: pointer;
+      background: transparent;
+      transition: background 0.2s ease;
+    }
+    .preset-prod-item:hover {
+      background: rgba(0, 85, 255, 0.05);
+    }
+    .preset-prod-item.active {
+      background: white;
+      border-left: 4px solid var(--color-electric-blue);
+    }
+    .preset-prod-thumb {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      background: white;
+      border: 1px solid var(--color-surface-container);
+    }
+    .preset-prod-meta {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-prod-title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--color-primary);
+      text-transform: uppercase;
+    }
+    .preset-prod-tag {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* Editor Styling */
+    .preset-editor {
+      padding: 48px;
+      overflow-y: auto;
+    }
+    .editor-section {
+      background: white;
+      border: 1px solid var(--color-surface-container);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+    .editor-section-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--color-surface-container);
+      padding-bottom: 12px;
+      color: var(--color-primary);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-group label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 14px;
+      border: 1px solid var(--color-surface-container);
+      background: var(--color-background-alt);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-primary);
+      outline: none;
+      width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--color-electric-blue);
+      background: white;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* Dynamic Lists Builder (Colors, Specs) */
+    .dynamic-list-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .btn-icon-delete {
+      background: transparent;
+      border: none;
+      color: #ff3333;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      padding: 8px;
+    }
+    .btn-icon-delete:hover {
+      background: rgba(255, 51, 51, 0.1);
+    }
+    .btn-secondary-action {
+      background: transparent;
+      border: 1px dashed var(--color-outline);
+      color: var(--color-primary);
+      padding: 12px 20px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-top: 8px;
+    }
+    .btn-secondary-action:hover {
+      border-color: var(--color-electric-blue);
+      color: var(--color-electric-blue);
+    }
+
+    /* Spec Group Block */
+    .spec-group-block {
+      border: 1px solid var(--color-surface-container);
+      padding: 24px;
+      margin-bottom: 24px;
+      background: var(--color-background-alt);
+    }
+
+    /* Editor Footer Bar */
+    .editor-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-top: 1px solid var(--color-surface-container);
+    }
+    .btn-danger {
+      background: #ff3333;
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-danger:hover {
+      background: #cc0000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen Authentication Gate -->
+  <div id="auth-overlay" class="auth-overlay">
+    <div class="auth-modal">
+      <span class="material-symbols-outlined" style="font-size: 48px; color: var(--color-electric-blue); margin-bottom: 16px;">lock</span>
+      <h2 class="font-headline-md" style="margin-bottom: 12px; letter-spacing: 0.05em;">MANAGEMENT PORTAL</h2>
+      <p class="font-body-sm" style="color: var(--color-text-muted); margin-bottom: 32px; line-height: 1.5;">Access is restricted to authorized store management only.</p>
+      
+      <input type="password" id="auth-passcode" placeholder="ENTER PORTAL PASSCODE" />
+      <button class="btn-primary" id="btn-auth-submit" style="width: 100%;">UNLOCK SYSTEM</button>
+      <p id="auth-error" class="font-label-sm" style="color: #ff3333; margin-top: 24px; display: none; font-weight: 700;"></p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-left">
+      <a class="logo-link" href="index.html" id="nav-logo">
+        <img alt="TRUE FIT Logo" src="Truefit_Logo.jpg"/>
+      </a>
+      <ul class="nav-menu">
+        <li><a class="nav-link" href="index.html" id="nav-link-home">New Arrivals</a></li>
+        <li><a class="nav-link" href="footwear.html" id="nav-link-footwear">Footwear</a></li>
+        <li><a class="nav-link" href="watches.html" id="nav-link-watches">Watches</a></li>
+        <li><a class="nav-link" href="contact.html" id="nav-link-contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <span class="font-label-sm" style="color: var(--color-electric-blue); font-weight: 700; border: 1px solid var(--color-electric-blue); padding: 6px 12px; font-size: 11px;">DB ADMIN</span>
+    </div>
+  </nav>
+
+  <main style="padding-top: 0px;">
+    
+    <div class="preset-container">
+      
+      <!-- Left Sidebar: Products List -->
+      <aside class="preset-sidebar">
+        <div class="preset-sidebar-header">
+          <button class="btn-create-new" id="btn-new-product">
+            <span class="material-symbols-outlined">add</span> Create New Product
+          </button>
+        </div>
+        <div class="product-list-items" id="sidebar-products-list">
+          <!-- Dynamically populated -->
+        </div>
+      </aside>
+
+      <!-- Right Panel: Product Form Editor -->
+      <section class="preset-editor">
+        
+        <form id="product-editor-form" onsubmit="event.preventDefault();">
+          
+          <!-- Section 1: Basic Identifiers -->
+          <div class="editor-section">
+            <h3 class="editor-section-title">Product Identifiers</h3>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="prod-id">Unique Product ID (Lowercase, hyphenated)</label>
+                <input type="text" id="prod-id" placeholder="e.g. zenith-cloud" required />
+              </div>
+              <div class="form-group">
+                <label for="prod-title">Product Title (Full Name)</label>
+                <input type="text" id="prod-title" placeholder="e.g. ZENITH CLOUD WALKER" required />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="prod-category">Category</label>
+                <select id="prod-category" required>
+                  <option value="Footwear">Footwear</option>
+                  <option value="Watches">Watches</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prod-tagline">Styling Tagline / Label</label>
+                <input type="text" id="prod-tagline" placeholder="e.g. DAILY COMFORT" required />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="prod-price">Retail Price ($ USD)</label>
+                <input type="number" step="0.01" id="prod-price" placeholder="e.g. 140.00" required />
+              </div>
+              <div class="form-group">
+                <label for="prod-main-image">Main Catalog Image Path</label>
+                <input type="text" id="prod-main-image" placeholder="e.g. Nike sb.png or absolute URL" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="prod-description">Detailed Description</label>
+              <textarea id="prod-description" placeholder="Enter detailed paragraph regarding the product design and engineering..." required></textarea>
+            </div>
+          </div>
+
+          <!-- Section 2: Aesthetics & Media Options -->
+          <div class="editor-section">
+            <h3 class="editor-section-title">Media & Option Settings</h3>
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label for="prod-thumbnails">Additional Thumbnails (Comma-separated paths)</label>
+              <textarea id="prod-thumbnails" placeholder="path1.png, path2.png, path3.png"></textarea>
+            </div>
+            
+            <!-- Dynamic Colors List -->
+            <div style="margin-bottom: 24px;">
+              <label style="font-family: var(--font-body); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 12px;">Color Options</label>
+              <div id="colors-list-container">
+                <!-- Color items injected here -->
+              </div>
+              <button class="btn-secondary-action" type="button" id="btn-add-color">
+                <span class="material-symbols-outlined">add</span> Add Color Option
+              </button>
+            </div>
+
+            <!-- Sizes Selection -->
+            <div class="form-group">
+              <label for="prod-sizes">Sizes (Comma-separated list)</label>
+              <input type="text" id="prod-sizes" placeholder="e.g. US 7, US 8, US 9 or 38mm, 41mm" required />
+            </div>
+          </div>
+
+          <!-- Section 3: Engineering Spotlight Story -->
+          <div class="editor-section">
+            <h3 class="editor-section-title">Engineering Split Spotlight</h3>
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label for="prod-highlight-image">Spotlight Image Path</label>
+              <input type="text" id="prod-highlight-image" placeholder="e.g. Nike sb.png or absolute URL" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-highlight-text">Spotlight Story Paragraph</label>
+              <textarea id="prod-highlight-text" placeholder="Enter laboratory highlight description paragraph..." required></textarea>
+            </div>
+          </div>
+
+          <!-- Section 4: Specifications Columns -->
+          <div class="editor-section">
+            <h3 class="editor-section-title">Technical Specifications</h3>
+            <div id="specs-list-container">
+              <!-- Specs Column Groups injected here -->
+            </div>
+            <button class="btn-secondary-action" type="button" id="btn-add-spec-group">
+              <span class="material-symbols-outlined">add_box</span> Add Specifications Column
+            </button>
+          </div>
+
+          <!-- Actions Bar -->
+          <div class="editor-footer-bar">
+            <button class="btn-danger" type="button" id="btn-delete-product" style="display: none;">Delete Product</button>
+            <div style="flex-grow: 1;"></div>
+            <button class="btn-primary" type="button" id="btn-save-product">Save Product</button>
+          </div>
+
+        </form>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
+    let globalProducts = [];
+    let activeProductId = null;
+    let adminPasscode = "";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Password Verification Logic
+      const authOverlay = document.getElementById("auth-overlay");
+      const passcodeVal = document.getElementById("auth-passcode");
+      const authError = document.getElementById("auth-error");
+      const btnAuthSubmit = document.getElementById("btn-auth-submit");
+
+      // Check sessionStorage
+      const savedCode = sessionStorage.getItem("tf_admin_passcode");
+      if (savedCode === "admin123") {
+        adminPasscode = savedCode;
+        authOverlay.style.display = "none";
+        loadDatabase();
+      }
+
+      btnAuthSubmit.addEventListener("click", () => {
+        const passcode = passcodeVal.value.trim();
+        if (passcode === "admin123") {
+          adminPasscode = passcode;
+          sessionStorage.setItem("tf_admin_passcode", passcode);
+          authOverlay.style.display = "none";
+          loadDatabase();
+        } else {
+          authError.textContent = "INVALID PASSCODE. ACCESS DENIED.";
+          authError.style.display = "block";
+        }
+      });
+
+      passcodeVal.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          btnAuthSubmit.click();
+        }
+      });
+
+      // 2. Load Database function
+      function loadDatabase() {
+        const sidebar = document.getElementById("sidebar-products-list");
+        sidebar.innerHTML = `<div style="padding: 24px; text-align: center; color: var(--color-text-muted); font-size: 13px;">LOADING CATALOG...</div>`;
+
+        fetch(API_BASE + "/api/products")
+          .then(res => res.json())
+          .then(products => {
+            globalProducts = products;
+            renderSidebar();
+            if (products.length > 0) {
+              selectProduct(products[0].id);
+            } else {
+              clearEditorForm();
+            }
+          })
+          .catch(err => {
+            console.error("Error loading products:", err);
+            sidebar.innerHTML = `<div style="padding: 24px; text-align: center; color: #ff3333; font-size: 13px;">FAILED TO LOAD PRODUCTS</div>`;
+          });
+      }
+
+      // 3. Render Sidebar
+      function renderSidebar() {
+        const sidebar = document.getElementById("sidebar-products-list");
+        sidebar.innerHTML = "";
+
+        globalProducts.forEach(p => {
+          const item = document.createElement("div");
+          item.className = `preset-prod-item${p.id === activeProductId ? " active" : ""}`;
+          item.id = `sidebar-item-${p.id}`;
+          
+          item.innerHTML = `
+            <img class="preset-prod-thumb" src="${p.mainImage}" alt="${p.title}"/>
+            <div class="preset-prod-meta">
+              <span class="preset-prod-title">${p.title}</span>
+              <span class="preset-prod-tag">${p.category} | ${p.priceStr}</span>
+            </div>
+          `;
+
+          item.addEventListener("click", () => {
+            selectProduct(p.id);
+          });
+
+          sidebar.appendChild(item);
+        });
+      }
+
+      // 4. Select Product Details to edit
+      function selectProduct(id) {
+        activeProductId = id;
+        
+        // Active class sync in sidebar
+        document.querySelectorAll(".preset-prod-item").forEach(el => el.classList.remove("active"));
+        const activeItem = document.getElementById(`sidebar-item-${id}`);
+        if (activeItem) activeItem.classList.add("active");
+
+        const product = globalProducts.find(p => p.id === id);
+        if (!product) return;
+
+        // Show delete button
+        document.getElementById("btn-delete-product").style.display = "block";
+
+        // Load identifiers
+        document.getElementById("prod-id").value = product.id;
+        document.getElementById("prod-id").disabled = true; // prevent changing unique ID on existing
+        document.getElementById("prod-title").value = product.title;
+        document.getElementById("prod-category").value = product.category;
+        document.getElementById("prod-tagline").value = product.tagLine || "";
+        document.getElementById("prod-price").value = product.price;
+        document.getElementById("prod-main-image").value = product.mainImage;
+        document.getElementById("prod-description").value = product.description;
+
+        // Load thumbnails text
+        document.getElementById("prod-thumbnails").value = (product.thumbnails || []).join(", ");
+
+        // Load Colors Builder
+        const colorsContainer = document.getElementById("colors-list-container");
+        colorsContainer.innerHTML = "";
+        (product.colors || []).forEach(color => {
+          addColorRow(color.name, color.hex);
+        });
+
+        // Load Sizes
+        document.getElementById("prod-sizes").value = (product.sizes || []).join(", ");
+
+        // Spotlight
+        document.getElementById("prod-highlight-image").value = product.highlightImage || "";
+        document.getElementById("prod-highlight-text").value = product.highlightText || "";
+
+        // Load Specs Builder
+        const specsContainer = document.getElementById("specs-list-container");
+        specsContainer.innerHTML = "";
+        (product.specs || []).forEach(specCol => {
+          addSpecColumnBlock(specCol.title, specCol.items);
+        });
+      }
+
+      // 5. Clear Form for new creation
+      function clearEditorForm() {
+        activeProductId = null;
+        document.querySelectorAll(".preset-prod-item").forEach(el => el.classList.remove("active"));
+
+        document.getElementById("btn-delete-product").style.display = "none";
+        document.getElementById("prod-id").disabled = false;
+        
+        document.getElementById("prod-id").value = "";
+        document.getElementById("prod-title").value = "";
+        document.getElementById("prod-category").value = "Footwear";
+        document.getElementById("prod-tagline").value = "";
+        document.getElementById("prod-price").value = "";
+        document.getElementById("prod-main-image").value = "";
+        document.getElementById("prod-description").value = "";
+        document.getElementById("prod-thumbnails").value = "";
+        
+        document.getElementById("colors-list-container").innerHTML = "";
+        document.getElementById("prod-sizes").value = "";
+        document.getElementById("prod-highlight-image").value = "";
+        document.getElementById("prod-highlight-text").value = "";
+        document.getElementById("specs-list-container").innerHTML = "";
+
+        // Seed with a default blank spec column & color option for convenience
+        addColorRow("", "#111111");
+        addSpecColumnBlock("General Specs", []);
+      }
+
+      document.getElementById("btn-new-product").addEventListener("click", clearEditorForm);
+
+      // Colors Builder helpers
+      function addColorRow(name = "", hex = "#111111") {
+        const container = document.getElementById("colors-list-container");
+        const row = document.createElement("div");
+        row.className = "dynamic-list-row color-option-row";
+        
+        row.innerHTML = `
+          <input type="text" class="color-name-input" placeholder="Color Name (e.g. Stealth Black)" value="${name}" style="flex-grow: 2;" required />
+          <input type="color" class="color-hex-picker" value="${hex}" style="width: 60px; height: 48px; padding: 0; cursor: pointer; border: 1px solid var(--color-surface-container);" />
+          <input type="text" class="color-hex-input" placeholder="#hex" value="${hex}" style="width: 100px;" required />
+          <button class="btn-icon-delete" type="button"><span class="material-symbols-outlined">delete</span></button>
+        `;
+
+        // Sync color picker and hex text input
+        const picker = row.querySelector(".color-hex-picker");
+        const txt = row.querySelector(".color-hex-input");
+        picker.addEventListener("input", () => txt.value = picker.value);
+        txt.addEventListener("input", () => {
+          if (txt.value.match(/^#[0-9A-Fa-f]{6}$/)) {
+            picker.value = txt.value;
+          }
+        });
+
+        // Delete action
+        row.querySelector(".btn-icon-delete").addEventListener("click", () => {
+          row.remove();
+        });
+
+        container.appendChild(row);
+      }
+
+      document.getElementById("btn-add-color").addEventListener("click", () => addColorRow());
+
+      // Specs Builder helpers
+      function addSpecColumnBlock(colTitle = "", items = []) {
+        const container = document.getElementById("specs-list-container");
+        const block = document.createElement("div");
+        block.className = "spec-group-block";
+        
+        block.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <input type="text" class="spec-col-title-input" placeholder="Column Title (e.g. Midsole Technology)" value="${colTitle}" style="font-weight: 700; background: white;" required />
+            <button class="btn-icon-delete btn-delete-group" type="button"><span class="material-symbols-outlined">delete_forever</span></button>
+          </div>
+          <div class="spec-items-rows-container">
+            <!-- Injected Spec Rows -->
+          </div>
+          <button class="btn-secondary-action btn-add-spec-item" type="button" style="background: white; padding: 8px 16px;">
+            <span class="material-symbols-outlined">add</span> Add Specification Item
+          </button>
+        `;
+
+        const itemsContainer = block.querySelector(".spec-items-rows-container");
+
+        // Populate items
+        items.forEach(item => {
+          addSpecItemRow(itemsContainer, item.label, item.value);
+        });
+
+        // Hook up "+ Add Specification Item" button
+        block.querySelector(".btn-add-spec-item").addEventListener("click", () => {
+          addSpecItemRow(itemsContainer, "", "");
+        });
+
+        // Delete column block action
+        block.querySelector(".btn-delete-group").addEventListener("click", () => {
+          block.remove();
+        });
+
+        container.appendChild(block);
+      }
+
+      function addSpecItemRow(container, label = "", val = "") {
+        const row = document.createElement("div");
+        row.className = "dynamic-list-row spec-item-row";
+        row.innerHTML = `
+          <input type="text" class="spec-item-label" placeholder="Label (e.g. Cushioning)" value="${label}" style="background: white;" required />
+          <input type="text" class="spec-item-value" placeholder="Value (e.g. Nitrogen Rebound)" value="${val}" style="background: white;" required />
+          <button class="btn-icon-delete" type="button"><span class="material-symbols-outlined">delete</span></button>
+        `;
+
+        row.querySelector(".btn-icon-delete").addEventListener("click", () => {
+          row.remove();
+        });
+
+        container.appendChild(row);
+      }
+
+      document.getElementById("btn-add-spec-group").addEventListener("click", () => {
+        addSpecColumnBlock("", []);
+      });
+
+      // 6. Save Product Trigger
+      document.getElementById("btn-save-product").addEventListener("click", () => {
+        // Run standard form validation
+        const form = document.getElementById("product-editor-form");
+        if (!form.reportValidity()) return;
+
+        // Construct product object payload
+        const productIdInput = document.getElementById("prod-id").value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-");
+        
+        // Colors array
+        const colors = [];
+        document.querySelectorAll(".color-option-row").forEach(row => {
+          const name = row.querySelector(".color-name-input").value.trim();
+          const hex = row.querySelector(".color-hex-input").value.trim();
+          if (name && hex) {
+            colors.push({ name, hex });
+          }
+        });
+
+        // Specs array
+        const specs = [];
+        document.querySelectorAll(".spec-group-block").forEach(block => {
+          const colTitle = block.querySelector(".spec-col-title-input").value.trim();
+          const items = [];
+          block.querySelectorAll(".spec-item-row").forEach(row => {
+            const label = row.querySelector(".spec-item-label").value.trim();
+            const value = row.querySelector(".spec-item-value").value.trim();
+            if (label && value) {
+              items.push({ label, value });
+            }
+          });
+          if (colTitle) {
+            specs.push({ title: colTitle, items });
+          }
+        });
+
+        // Thumbnails
+        const thumbnailsStr = document.getElementById("prod-thumbnails").value.trim();
+        const thumbnails = thumbnailsStr ? thumbnailsStr.split(",").map(t => t.trim()).filter(t => t.length > 0) : [];
+        if (thumbnails.length === 0) {
+          // Fallback to main image
+          thumbnails.push(document.getElementById("prod-main-image").value.trim());
+        }
+
+        // Sizes
+        const sizesStr = document.getElementById("prod-sizes").value.trim();
+        const sizes = sizesStr ? sizesStr.split(",").map(s => s.trim()).filter(s => s.length > 0) : [];
+
+        const payload = {
+          id: productIdInput,
+          title: document.getElementById("prod-title").value.trim(),
+          price: parseFloat(document.getElementById("prod-price").value),
+          category: document.getElementById("prod-category").value,
+          tagLine: document.getElementById("prod-tagline").value.trim(),
+          mainImage: document.getElementById("prod-main-image").value.trim(),
+          description: document.getElementById("prod-description").value.trim(),
+          thumbnails: thumbnails,
+          colors: colors,
+          sizes: sizes,
+          highlightImage: document.getElementById("prod-highlight-image").value.trim(),
+          highlightText: document.getElementById("prod-highlight-text").value.trim(),
+          specs: specs
+        };
+
+        const btnSave = document.getElementById("btn-save-product");
+        const originalText = btnSave.textContent;
+        btnSave.textContent = "SAVING...";
+        btnSave.disabled = true;
+
+        fetch(API_BASE + "/api/products", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-passcode": adminPasscode
+          },
+          body: JSON.stringify(payload)
+        })
+          .then(res => {
+            if (!res.ok) throw new Error("Could not save product");
+            return res.json();
+          })
+          .then(data => {
+            btnSave.textContent = "SUCCESS";
+            btnSave.style.backgroundColor = "var(--color-electric-blue)";
+            showGlobalNotification(`Product ${payload.title} saved successfully.`);
+            
+            setTimeout(() => {
+              btnSave.textContent = originalText;
+              btnSave.style.backgroundColor = "";
+              btnSave.disabled = false;
+              
+              // Reload sidebar and re-select
+              activeProductId = payload.id;
+              fetch(API_BASE + "/api/products")
+                .then(res => res.json())
+                .then(products => {
+                  globalProducts = products;
+                  renderSidebar();
+                  selectProduct(activeProductId);
+                });
+            }, 1500);
+          })
+          .catch(err => {
+            console.error("Save error:", err);
+            btnSave.textContent = "ERROR";
+            btnSave.style.backgroundColor = "#ff3333";
+            alert("Error saving product. Please check the passcode and connection.");
+            setTimeout(() => {
+              btnSave.textContent = originalText;
+              btnSave.style.backgroundColor = "";
+              btnSave.disabled = false;
+            }, 2500);
+          });
+      });
+
+      // 7. Delete Product Trigger
+      document.getElementById("btn-delete-product").addEventListener("click", () => {
+        if (!activeProductId) return;
+        
+        const product = globalProducts.find(p => p.id === activeProductId);
+        if (!product) return;
+
+        const confirmDelete = confirm(`ARE YOU ABSOLUTELY SURE YOU WANT TO DELETE:\n${product.title}?\n\nThis action cannot be undone.`);
+        if (!confirmDelete) return;
+
+        const btnDelete = document.getElementById("btn-delete-product");
+        const originalText = btnDelete.textContent;
+        btnDelete.textContent = "DELETING...";
+        btnDelete.disabled = true;
+
+        fetch(API_BASE + `/api/products/${activeProductId}`, {
+          method: "DELETE",
+          headers: {
+            "x-admin-passcode": adminPasscode
+          }
+        })
+          .then(res => {
+            if (!res.ok) throw new Error("Deletion failed");
+            return res.json();
+          })
+          .then(data => {
+            showGlobalNotification(`Product ${product.title} deleted successfully.`);
+            loadDatabase();
+          })
+          .catch(err => {
+            console.error("Deletion error:", err);
+            btnDelete.textContent = "ERROR";
+            btnDelete.disabled = false;
+            alert("Error deleting product. Please verify passcode permissions.");
+            setTimeout(() => {
+              btnDelete.textContent = originalText;
+            }, 2000);
+          });
+      });
+
+      function showGlobalNotification(msg) {
+        const toast = document.createElement("div");
+        toast.textContent = msg;
+        toast.style.position = "fixed";
+        toast.style.bottom = "24px";
+        toast.style.right = "24px";
+        toast.style.backgroundColor = "var(--color-primary)";
+        toast.style.color = "var(--color-pure-white)";
+        toast.style.padding = "16px 24px";
+        toast.style.fontFamily = "var(--font-body)";
+        toast.style.fontSize = "12px";
+        toast.style.fontWeight = "600";
+        toast.style.letterSpacing = "0.05em";
+        toast.style.zIndex = "1001";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+
+    });
+  </script>
+</body>
+</html>

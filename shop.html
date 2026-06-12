@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Shop All | TRUE FIT Precision Engineered</title>
+  <meta name="description" content="Browse the complete TRUE FIT collection — limited-edition sneakers, luxury collaborations, and precision-engineered timepieces."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet"/>
+  <script src="data/products-fallback.js"></script>
+  <style>
+    .shop-hero{background-color:var(--color-primary);color:var(--color-pure-white);padding:72px 0 64px;text-align:center;position:relative;overflow:hidden}
+    .shop-hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,.015) 40px,rgba(255,255,255,.015) 80px)}
+    .shop-hero-eyebrow{display:inline-block;background-color:var(--color-electric-blue);color:#fff;font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;margin-bottom:24px;position:relative}
+    .shop-hero h1{color:#fff;position:relative;margin-bottom:16px}
+    .shop-hero-sub{color:rgba(255,255,255,.6);max-width:520px;margin:0 auto;font-family:var(--font-body);font-size:15px;line-height:1.6;position:relative}
+    .category-tabs-bar{position:sticky;top:var(--nav-height);z-index:100;background-color:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-surface-container)}
+    .category-tabs-inner{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+    .category-tabs-inner::-webkit-scrollbar{display:none}
+    .cat-tab{display:flex;align-items:center;gap:8px;padding:18px 32px;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted);cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;transition:color .2s ease,border-bottom-color .2s ease;white-space:nowrap;flex-shrink:0}
+    .cat-tab:hover{color:var(--color-primary)}
+    .cat-tab.active{color:var(--color-primary);border-bottom-color:var(--color-primary)}
+    .cat-tab-count{background-color:var(--color-surface-container);color:var(--color-text-muted);font-size:10px;font-weight:700;padding:2px 7px;letter-spacing:0;transition:background-color .2s ease,color .2s ease}
+    .cat-tab.active .cat-tab-count{background-color:var(--color-primary);color:#fff}
+    .results-header{display:flex;justify-content:space-between;align-items:center;padding:32px 0 40px}
+    .results-count{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--color-text-muted);letter-spacing:.04em}
+    .results-sort{display:flex;align-items:center;gap:10px}
+    .results-sort-label{font-family:var(--font-body);font-size:12px;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.05em}
+    .results-sort-select{font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--color-primary);background:none;border:none;border-bottom:1px solid var(--color-primary);padding:4px 0;cursor:pointer;letter-spacing:.04em}
+    .results-sort-select:focus{outline:none}
+    .category-divider{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:16px 0 8px}
+    .category-divider-label{font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--color-text-muted);white-space:nowrap}
+    .category-divider-line{height:1px;flex-grow:1;background-color:var(--color-surface-container)}
+    .product-card-badge.collab{background-color:#7c3aed}
+    .product-card-badge.grail{background-color:#b45309}
+    .empty-state{grid-column:1/-1;text-align:center;padding:96px 0}
+    .empty-state-icon{font-size:64px;color:var(--color-surface-container);margin-bottom:24px}
+    .shop-cta-strip{background-color:var(--color-primary);color:#fff;padding:80px 0;text-align:center;margin-top:96px}
+    .shop-cta-strip h2{color:#fff;margin-bottom:12px}
+    .shop-cta-strip p{color:rgba(255,255,255,.65);margin-bottom:40px}
+    .cta-strip-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .product-card{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+    .product-card.revealed{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-left">
+      <a class="logo-link" href="index.html" id="nav-logo"><img alt="TRUE FIT Logo" src="Truefit_Logo.jpg"/></a>
+      <ul class="nav-menu">
+        <li><a class="nav-link" href="index.html">New Arrivals</a></li>
+        <li><a class="nav-link" href="footwear.html">Footwear</a></li>
+        <li><a class="nav-link" href="watches.html">Watches</a></li>
+        <li><a class="nav-link active" href="shop.html">Shop All</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <span class="material-symbols-outlined">search</span>
+        <input placeholder="Search products..." type="text" id="nav-search-input">
+      </div>
+      <button class="material-symbols-outlined nav-icon" id="btn-account">person</button>
+      <a class="material-symbols-outlined nav-icon" href="cart.html" style="text-decoration:none">shopping_bag</a>
+      <button class="material-symbols-outlined nav-icon menu-toggle" id="btn-menu-toggle">menu</button>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav">
+    <a class="mobile-nav-link" href="index.html">New Arrivals</a>
+    <a class="mobile-nav-link" href="footwear.html">Footwear</a>
+    <a class="mobile-nav-link" href="watches.html">Watches</a>
+    <a class="mobile-nav-link" href="shop.html">Shop All</a>
+    <a class="mobile-nav-link" href="contact.html">Contact</a>
+  </div>
+  <main>
+    <section class="shop-hero">
+      <div class="container">
+        <span class="shop-hero-eyebrow">The Curated Drop</span>
+        <h1 class="font-display-lg">THE FULL COLLECTION</h1>
+        <p class="shop-hero-sub">Every piece is a statement. Limited collaborations, luxury timepieces, and performance footwear — all in one place.</p>
+      </div>
+    </section>
+
+    <div class="category-tabs-bar" id="category-tabs-bar">
+      <div class="container">
+        <div class="category-tabs-inner" role="tablist">
+          <button class="cat-tab active" data-filter="all" id="tab-all" role="tab" aria-selected="true">
+            <span class="material-symbols-outlined" style="font-size:18px">grid_view</span>
+            All Products
+            <span class="cat-tab-count" id="count-all">8</span>
+          </button>
+          <button class="cat-tab" data-filter="Footwear" id="tab-footwear" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined" style="font-size:18px">footprint</span>
+            Footwear
+            <span class="cat-tab-count" id="count-footwear">6</span>
+          </button>
+          <button class="cat-tab" data-filter="Watches" id="tab-watches" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined" style="font-size:18px">watch</span>
+            Timepieces
+            <span class="cat-tab-count" id="count-watches">2</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section class="container" style="padding-bottom:64px">
+      <div class="results-header">
+        <p class="results-count" id="results-count">Showing all 8 products</p>
+        <div class="results-sort">
+          <span class="results-sort-label">Sort:</span>
+          <select class="results-sort-select" id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A-Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="shop-grid"></div>
+    </section>
+
+    <div class="shop-cta-strip">
+      <div class="container">
+        <h2 class="font-headline-lg">BROWSE BY CATEGORY</h2>
+        <p class="font-body-md">Dive deeper into each collection.</p>
+        <div class="cta-strip-actions">
+          <a href="footwear.html" class="btn-primary" style="background-color:var(--color-pure-white);color:var(--color-primary)">SHOP FOOTWEAR &rarr;</a>
+          <a href="watches.html" class="btn-primary" style="background-color:var(--color-electric-blue);color:#fff">SHOP TIMEPIECES &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="footer-logo" alt="TRUE FIT Logo" src="Truefit_Logo.jpg"/>
+          <p class="font-label-sm footer-brand-text">Defining the next era of precision-engineered performance footwear and high-luxury timepieces.</p>
+        </div>
+        <div class="footer-links-col">
+          <p class="font-label-lg footer-links-title">SHOP</p>
+          <ul class="footer-links-list">
+            <li><a class="footer-link font-label-sm" href="shop.html">Shop All</a></li>
+            <li><a class="footer-link font-label-sm" href="footwear.html">Footwear</a></li>
+            <li><a class="footer-link font-label-sm" href="watches.html">Watches</a></li>
+            <li><a class="footer-link font-label-sm" href="index.html">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <p class="font-label-lg footer-links-title">COMPANY</p>
+          <ul class="footer-links-list">
+            <li><a class="footer-link font-label-sm" href="index.html#story">About Us</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Sustainability</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <p class="font-label-lg footer-links-title">SUPPORT</p>
+          <ul class="footer-links-list">
+            <li><a class="footer-link font-label-sm" href="contact.html">Contact Us</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Shipping &amp; Returns</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Warranty</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p class="font-label-sm">&copy; 2026 TRUE FIT. ALL RIGHTS RESERVED.</p></div>
+    </div>
+  </footer>
+
+  <script>
+    var BADGE_MAP = {
+      'travis-scott-jordan-1-low':       {label:'NEW COLLAB',  cls:'collab'},
+      'asics-naruto-shippuden':          {label:'LIMITED',     cls:'bestseller'},
+      'new-balance-1906-black':          {label:'STEALTH',     cls:''},
+      'new-balance-1906u-twilight-haze': {label:'EXCLUSIVE',   cls:'bestseller'},
+      'nike-sb-dunk-low-mummy':          {label:'HALLOWEEN',   cls:''},
+      'nike-sb-jordan-4-pine-green':     {label:'COLLAB',      cls:'collab'},
+      'cartier-santos-dumont':           {label:'LUXURY',      cls:'grail'},
+      'rolex-daytona':                   {label:'GRAIL',       cls:'grail'}
+    };
+    var allProducts = []; var currentFilter = 'all'; var currentSort = 'featured';
+
+    var navbar = document.getElementById('main-navbar');
+    var mobileNav = document.getElementById('mobile-nav');
+    var btnMenuToggle = document.getElementById('btn-menu-toggle');
+    window.addEventListener('scroll', function(){ navbar.classList.toggle('scrolled', window.scrollY > 50); });
+    btnMenuToggle.addEventListener('click', function(){
+      var open = mobileNav.classList.contains('open');
+      mobileNav.classList.toggle('open', !open);
+      btnMenuToggle.textContent = open ? 'menu' : 'close';
+    });
+
+    function showToast(msg) {
+      var old = document.querySelector('.tf-toast'); if(old) old.remove();
+      var t = document.createElement('div'); t.className = 'tf-toast'; t.textContent = msg;
+      t.style.cssText = 'position:fixed;bottom:24px;right:24px;background-color:var(--color-primary);color:var(--color-pure-white);padding:16px 24px;font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:0.05em;z-index:1000;transition:opacity 0.5s ease';
+      document.body.appendChild(t);
+      setTimeout(function(){ t.style.opacity='0'; setTimeout(function(){ t.remove(); },500); },2000);
+    }
+
+    function addToCart(p) {
+      var isWatch = p.category === 'Watches';
+      var item = {id:p.id,title:p.title,price:p.price,priceStr:p.priceStr,image:p.mainImage,category:p.tagLine,
+        color:(p.colors[0] ? p.colors[0].name : 'Default'),size:isWatch?(p.sizes[0]||'Standard'):'US 9',quantity:1};
+      var cart = JSON.parse(localStorage.getItem('truefit_cart'))||[];
+      var idx = cart.findIndex(function(c){ return c.id===item.id && c.color===item.color && c.size===item.size; });
+      if(idx>-1){ cart[idx].quantity+=1; } else { cart.push(item); }
+      localStorage.setItem('truefit_cart', JSON.stringify(cart));
+      showToast(p.title + ' added to bag.');
+    }
+
+    function sortProducts(arr, sort) {
+      var s = arr.slice();
+      if(sort==='price-asc')  return s.sort(function(a,b){ return a.price-b.price; });
+      if(sort==='price-desc') return s.sort(function(a,b){ return b.price-a.price; });
+      if(sort==='name')       return s.sort(function(a,b){ return a.title.localeCompare(b.title); });
+      return s;
+    }
+
+    function renderGrid(products) {
+      var grid = document.getElementById('shop-grid');
+      grid.innerHTML = '';
+      document.getElementById('results-count').textContent = 'Showing ' + products.length + ' product' + (products.length!==1?'s':'');
+      if(products.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><div class="material-symbols-outlined empty-state-icon">search_off</div><h3 class="font-headline-md" style="margin-bottom:12px">No products found</h3><p class="font-body-md" style="color:var(--color-text-muted)">Try a different category or check back for new drops.</p></div>';
+        return;
+      }
+      var lastCat = null;
+      var sorted = sortProducts(products, currentSort);
+      sorted.forEach(function(p, i) {
+        if(currentFilter==='all' && currentSort==='featured' && p.category !== lastCat) {
+          lastCat = p.category;
+          var div = document.createElement('div'); div.className = 'category-divider';
+          var catLabel = p.category==='Watches' ? 'Timepieces' : p.category;
+          var catLink  = p.category==='Watches' ? 'watches.html' : 'footwear.html';
+          div.innerHTML = '<span class="category-divider-label">'+catLabel+'</span><div class="category-divider-line"></div><a href="'+catLink+'" class="font-label-sm" style="color:var(--color-text-muted);text-decoration:underline;white-space:nowrap">View All &rarr;</a>';
+          grid.appendChild(div);
+        }
+        var badge = BADGE_MAP[p.id];
+        var badgeHTML = badge ? '<span class="product-card-badge '+badge.cls+' font-label-sm">'+badge.label+'</span>' : '';
+        var card = document.createElement('div'); card.className = 'product-card'; card.id = 'shop-card-'+p.id;
+        card.innerHTML = '<div class="product-card-image-wrapper">'+badgeHTML+'<a href="product.html?id='+p.id+'"><img alt="'+p.title+'" src="'+p.mainImage+'"/></a><div class="product-hover-actions"><button class="btn-hover-bag font-label-lg">ADD TO BAG</button><a class="btn-hover-details font-label-lg" href="product.html?id='+p.id+'">VIEW DETAILS</a></div></div>'
+          + '<p class="product-card-category font-label-sm" style="color:var(--color-text-muted);margin-bottom:4px">'+p.tagLine+'</p>'
+          + '<h4 class="product-card-title font-label-lg" style="margin-bottom:8px"><a href="product.html?id='+p.id+'" style="text-decoration:none;color:inherit">'+p.title+'</a></h4>'
+          + '<p class="product-card-price font-body-md" style="font-weight:700">'+p.priceStr+'</p>';
+        (function(prod, c) {
+          c.querySelector('.btn-hover-bag').addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            addToCart(prod);
+            var btn = e.currentTarget; var orig = btn.textContent;
+            btn.textContent = 'ADDED'; btn.style.backgroundColor = 'var(--color-electric-blue)';
+            setTimeout(function(){ btn.textContent=orig; btn.style.backgroundColor=''; }, 2000);
+          });
+        })(p, card);
+        grid.appendChild(card);
+        (function(c, delay){ requestAnimationFrame(function(){ setTimeout(function(){ c.classList.add('revealed'); }, delay); }); })(card, i*60);
+      });
+      document.getElementById('count-all').textContent = allProducts.length;
+      document.getElementById('count-footwear').textContent = allProducts.filter(function(p){ return p.category==='Footwear'; }).length;
+      document.getElementById('count-watches').textContent  = allProducts.filter(function(p){ return p.category==='Watches'; }).length;
+    }
+
+    function applyFilter() {
+      var filtered = currentFilter==='all' ? allProducts : allProducts.filter(function(p){ return p.category===currentFilter; });
+      renderGrid(filtered);
+    }
+
+    function loadProducts() {
+      var grid = document.getElementById('shop-grid');
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:64px;color:var(--color-text-muted);font-family:var(--font-body);font-weight:500;letter-spacing:0.05em">LOADING COLLECTION...</div>';
+      var api = window.location.protocol==='file:'
+        ? Promise.reject(new Error('local'))
+        : fetch('/api/products').then(function(r){ if(!r.ok) throw new Error('err'); return r.json(); });
+      api.catch(function(){
+        if(window.PRODUCTS_DB) return window.PRODUCTS_DB;
+        throw new Error('No fallback');
+      }).then(function(products){
+        allProducts = products; applyFilter();
+      }).catch(function(err){
+        console.error(err);
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:64px;color:var(--color-text-muted)">ERROR LOADING. PLEASE REFRESH.</div>';
+      });
+    }
+
+    document.querySelectorAll('.cat-tab').forEach(function(tab){
+      tab.addEventListener('click', function(){
+        document.querySelectorAll('.cat-tab').forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        currentFilter = tab.dataset.filter; applyFilter();
+      });
+    });
+
+    document.getElementById('sort-select').addEventListener('change', function(e){ currentSort=e.target.value; applyFilter(); });
+
+    document.getElementById('nav-search-input').addEventListener('keydown', function(e){
+      if(e.key!=='Enter') return;
+      var q = e.target.value.trim().toLowerCase();
+      if(q.includes('shoe')||q.includes('footwear')){ window.location.href='footwear.html?search='+encodeURIComponent(q); }
+      else if(q.includes('watch')||q.includes('time')){ window.location.href='watches.html?search='+encodeURIComponent(q); }
+      else if(allProducts.length){
+        var f = allProducts.filter(function(p){ return p.title.toLowerCase().includes(q)||p.tagLine.toLowerCase().includes(q); });
+        renderGrid(f);
+        document.getElementById('results-count').textContent = f.length+' result'+(f.length!==1?'s':'')+' for "'+q+'"';
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', loadProducts);
+  </script>
+</body>
+</html>

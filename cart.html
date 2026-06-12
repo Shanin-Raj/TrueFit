@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  
+  <title>Shopping Bag | TRUE FIT Precision Gear</title>
+  <meta name="description" content="View items in your TRUE FIT shopping bag. Adjust quantities, review specifications, and proceed to checkout for your high-performance footwear and timepieces."/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Local Fallback Database -->
+  <script src="data/products-fallback.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-left">
+      <a class="logo-link" href="index.html" id="nav-logo">
+        <img alt="TRUE FIT Logo" src="Truefit_Logo.jpg"/>
+      </a>
+      <ul class="nav-menu">
+        <li><a class="nav-link" href="index.html" id="nav-link-home">New Arrivals</a></li>
+        <li><a class="nav-link" href="footwear.html" id="nav-link-footwear">Footwear</a></li>
+        <li><a class="nav-link" href="watches.html" id="nav-link-watches">Watches</a></li>
+        <li><a class="nav-link" href="contact.html" id="nav-link-contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <span class="material-symbols-outlined">search</span>
+        <input placeholder="Search products..." type="text" id="nav-search-input">
+      </div>
+      <button class="material-symbols-outlined nav-icon" id="btn-account">person</button>
+      <a class="material-symbols-outlined nav-icon" href="cart.html" id="btn-cart" style="text-decoration: none; color: var(--color-electric-blue);">shopping_bag</a>
+      <button class="material-symbols-outlined nav-icon menu-toggle" id="btn-menu-toggle">menu</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a class="mobile-nav-link" href="index.html" id="mob-link-home">New Arrivals</a>
+    <a class="mobile-nav-link" href="footwear.html" id="mob-link-footwear">Footwear</a>
+    <a class="mobile-nav-link" href="watches.html" id="mob-link-watches">Watches</a>
+    <a class="mobile-nav-link" href="contact.html" id="mob-link-contact">Contact</a>
+  </div>
+
+  <main style="padding-top: 40px; min-height: 70vh;">
+    <section class="container" style="margin-bottom: 96px;">
+      <h1 class="font-display-lg" style="margin-bottom: 48px; border-bottom: 1px solid var(--color-surface-container); padding-bottom: 24px;">YOUR BAG <span class="font-label-lg" id="cart-count-title" style="color: var(--color-text-muted); font-weight: normal; vertical-align: middle;">(0 ITEMS)</span></h1>
+
+      <!-- Cart Split Layout -->
+      <div class="cart-layout" id="cart-main-layout">
+        <!-- Cart Items List (Left Column) -->
+        <div class="cart-items-list" id="cart-items-container">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Summary Panel (Right Column) -->
+        <div class="summary-panel" id="cart-summary-panel">
+          <h3 class="font-headline-sm" style="margin-bottom: 32px; letter-spacing: 0.05em; text-transform: uppercase;">ORDER SUMMARY</h3>
+          
+          <div class="summary-row">
+            <span class="summary-label">Subtotal</span>
+            <span class="summary-value" id="summary-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Estimated Shipping</span>
+            <span class="summary-value" id="summary-shipping">FREE</span>
+          </div>
+          <div class="summary-row" style="margin-bottom: 24px;">
+            <span class="summary-label">Sales Tax</span>
+            <span class="summary-value" id="summary-tax">FREE</span>
+          </div>
+
+          <div class="summary-total-row">
+            <span class="summary-total-label">Estimated Total</span>
+            <span class="font-display-md" id="summary-total" style="font-weight: 700;">$0.00</span>
+          </div>
+
+          <button class="btn-primary" id="btn-checkout" style="width: 100%; text-align: center; margin-top: 40px; text-transform: uppercase;">PROCEED TO CHECKOUT</button>
+          
+          <p class="font-label-sm" style="color: var(--color-text-muted); text-align: center; margin-top: 24px; line-height: 1.4;">
+            Prices and shipping costs will be finalized at purchase. Free standard returns on all orders within 30 days.
+          </p>
+        </div>
+      </div>
+
+      <!-- Empty Cart Message (Hidden by default) -->
+      <div id="cart-empty-message" style="display: none; text-align: center; padding: 80px 0;">
+        <span class="material-symbols-outlined" style="font-size: 72px; color: var(--color-text-muted); margin-bottom: 24px;">shopping_bag</span>
+        <h2 class="font-headline-md" style="margin-bottom: 16px;">YOUR SHOPPING BAG IS EMPTY</h2>
+        <p class="font-body-md" style="color: var(--color-text-muted); max-width: 480px; margin: 0 auto 40px auto; line-height: 1.5;">
+          Browse our collections of precision-engineered performance footwear and high-luxury timepieces to add items to your bag.
+        </p>
+        <div style="display: flex; gap: 24px; justify-content: center;">
+          <a href="footwear.html" class="section-btn-primary" style="text-decoration: none;">SHOP FOOTWEAR</a>
+          <a href="watches.html" class="section-btn-secondary" style="text-decoration: none;">SHOP WATCHES</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Sell Recommendation Grid -->
+    <section class="container" style="margin-bottom: 96px; border-top: 1px solid var(--color-surface-container); padding-top: 80px;">
+      <h3 class="font-headline-md" style="margin-bottom: 40px; letter-spacing: 0.05em;">RECOMMENDED FOR YOU</h3>
+      <div class="product-grid" id="cross-sell-grid">
+        <!-- Dynamically populated with 4 distinct items -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer" id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="footer-logo" alt="TRUE FIT Logo" src="Truefit_Logo.jpg"/>
+          <p class="font-label-sm footer-brand-text">Defining the next era of precision-engineered performance footwear and high-luxury timepieces.</p>
+        </div>
+        <div class="footer-links-col">
+          <p class="font-label-lg footer-links-title">SHOP</p>
+          <ul class="footer-links-list">
+            <li><a class="footer-link font-label-sm" href="footwear.html">Footwear</a></li>
+            <li><a class="footer-link font-label-sm" href="watches.html">Watches</a></li>
+            <li><a class="footer-link font-label-sm" href="index.html">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <p class="font-label-lg footer-links-title">COMPANY</p>
+          <ul class="footer-links-list">
+            <li><a class="footer-link font-label-sm" href="index.html#story">About Us</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Sustainability</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <p class="font-label-lg footer-links-title">SUPPORT</p>
+          <ul class="footer-links-list">
+            <li><a class="footer-link font-label-sm" href="contact.html">Contact Us</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Shipping &amp; Returns</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Warranty</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="font-label-sm">© 2026 TRUE FIT. ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Logic -->
+  <script>
+    function showToast(msg) {
+      const existingToast = document.querySelector(".tf-toast");
+      if (existingToast) existingToast.remove();
+      
+      const toast = document.createElement("div");
+      toast.className = "tf-toast";
+      toast.textContent = msg;
+      toast.style.position = "fixed";
+      toast.style.bottom = "24px";
+      toast.style.right = "24px";
+      toast.style.backgroundColor = "var(--color-primary)";
+      toast.style.color = "var(--color-pure-white)";
+      toast.style.padding = "16px 24px";
+      toast.style.fontFamily = "var(--font-body)";
+      toast.style.fontSize = "12px";
+      toast.style.fontWeight = "600";
+      toast.style.letterSpacing = "0.05em";
+      toast.style.zIndex = "1000";
+      toast.style.transition = "opacity 0.5s ease";
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 500);
+      }, 2000);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Mobile Navigation Drawer Toggle
+      const navbar = document.getElementById("main-navbar");
+      const mobileNav = document.getElementById("mobile-nav");
+      const btnMenuToggle = document.getElementById("btn-menu-toggle");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      btnMenuToggle.addEventListener("click", () => {
+        const isOpen = mobileNav.classList.contains("open");
+        if (isOpen) {
+          mobileNav.classList.remove("open");
+          btnMenuToggle.textContent = "menu";
+        } else {
+          mobileNav.classList.add("open");
+          btnMenuToggle.textContent = "close";
+        }
+      });
+
+      // Cart Calculations & Rendering
+      const cartContainer = document.getElementById("cart-items-container");
+      const subtotalEl = document.getElementById("summary-subtotal");
+      const totalEl = document.getElementById("summary-total");
+      const countEl = document.getElementById("cart-count-title");
+      const layoutEl = document.getElementById("cart-main-layout");
+      const emptyEl = document.getElementById("cart-empty-message");
+
+      function loadCart() {
+        return JSON.parse(localStorage.getItem("truefit_cart")) || [];
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem("truefit_cart", JSON.stringify(cart));
+      }
+
+      function formatCurrency(num) {
+        return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function updateTotals() {
+        const cart = loadCart();
+        let subtotal = 0;
+        let totalQty = 0;
+
+        cart.forEach(item => {
+          subtotal += item.price * item.quantity;
+          totalQty += item.quantity;
+        });
+
+        subtotalEl.textContent = formatCurrency(subtotal);
+        totalEl.textContent = formatCurrency(subtotal);
+        countEl.textContent = `(${totalQty} ITEM${totalQty === 1 ? "" : "S"})`;
+
+        if (cart.length === 0) {
+          layoutEl.style.display = "none";
+          emptyEl.style.display = "block";
+        } else {
+          layoutEl.style.display = "grid";
+          emptyEl.style.display = "none";
+        }
+      }
+
+      function renderCart() {
+        const cart = loadCart();
+        cartContainer.innerHTML = "";
+
+        cart.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "cart-item-row";
+          row.id = `cart-row-${idx}`;
+          row.innerHTML = `
+            <div class="cart-item-img">
+              <a href="product.html?id=${item.id}"><img src="${item.image}" alt="${item.title}"/></a>
+            </div>
+            <div class="cart-item-info">
+              <div class="cart-item-meta">
+                <div>
+                  <p class="cart-item-category font-label-sm">${item.category}</p>
+                  <h4 class="font-headline-sm" style="margin-top: 4px; margin-bottom: 8px;"><a href="product.html?id=${item.id}" style="text-decoration: none; color: inherit;">${item.title}</a></h4>
+                  <p class="font-body-sm" style="color: var(--color-text-muted);">Options: <span style="color: var(--color-primary); font-weight: 500;">${item.color} / ${item.size}</span></p>
+                </div>
+                <p class="font-body-md" style="font-weight: 700; color: var(--color-primary);">${formatCurrency(item.price)}</p>
+              </div>
+              <div class="cart-item-actions">
+                <div class="cart-stepper">
+                  <button class="cart-stepper-btn btn-minus" data-idx="${idx}">-</button>
+                  <span class="cart-stepper-value" id="qty-val-${idx}">${item.quantity}</span>
+                  <button class="cart-stepper-btn btn-plus" data-idx="${idx}">+</button>
+                </div>
+                <button class="cart-remove-btn" data-idx="${idx}">Remove</button>
+              </div>
+            </div>
+          `;
+
+          // Hook Up Steppers
+          row.querySelector(".btn-minus").addEventListener("click", () => adjustQuantity(idx, -1));
+          row.querySelector(".btn-plus").addEventListener("click", () => adjustQuantity(idx, 1));
+          row.querySelector(".cart-remove-btn").addEventListener("click", () => removeItemWithAnimation(idx, row));
+
+          cartContainer.appendChild(row);
+        });
+
+        updateTotals();
+      }
+
+      function adjustQuantity(idx, amount) {
+        let cart = loadCart();
+        if (cart[idx]) {
+          cart[idx].quantity += amount;
+          if (cart[idx].quantity <= 0) {
+            // Remove item
+            cart.splice(idx, 1);
+            saveCart(cart);
+            renderCart();
+          } else {
+            saveCart(cart);
+            document.getElementById(`qty-val-${idx}`).textContent = cart[idx].quantity;
+            updateTotals();
+          }
+        }
+      }
+
+      function removeItemWithAnimation(idx, element) {
+        // Trigger visual slide-out deletion transition
+        element.style.opacity = "0";
+        element.style.transform = "translateX(50px)";
+        
+        setTimeout(() => {
+          let cart = loadCart();
+          cart.splice(idx, 1);
+          saveCart(cart);
+          renderCart();
+        }, 400); // match CSS transition timings
+      }
+
+      // Checkout click handler
+      const btnCheckout = document.getElementById("btn-checkout");
+      btnCheckout.addEventListener("click", () => {
+        const cart = loadCart();
+        if (cart.length === 0) return;
+        
+        alert("TRUE FIT ORDER CONFIRMED!\n\nThank you for choosing TRUE FIT precision gear. A verification message has been sent to your support channel.");
+        localStorage.removeItem("truefit_cart");
+        renderCart();
+      });
+
+      // Populate Cross Sell Recommendations Grid Dynamically
+      const crossSellGrid = document.getElementById("cross-sell-grid");
+      crossSellGrid.innerHTML = "";
+      
+      const apiPromise = window.location.protocol === 'file:'
+        ? Promise.reject(new Error("Local file protocol active"))
+        : fetch("/api/products").then(res => {
+            if (!res.ok) throw new Error("API error");
+            return res.json();
+          });
+
+      apiPromise
+        .catch(err => {
+          console.warn("Recommendations API failed, checking fallback:", err);
+          if (window.PRODUCTS_DB) {
+            return window.PRODUCTS_DB;
+          }
+          throw err;
+        })
+        .then(products => {
+          const cart = loadCart();
+          const cartIds = cart.map(item => item.id);
+          // filter out products already in cart, if less than 4, don't filter to ensure we have 4 recommendations
+          let recs = products.filter(p => !cartIds.includes(p.id));
+          if (recs.length < 4) {
+            recs = products;
+          }
+          // slice to 4
+          recs = recs.slice(0, 4);
+
+          recs.forEach((relProd) => {
+            const cardDiv = document.createElement("div");
+            cardDiv.className = "product-card";
+            cardDiv.id = "cross-sell-" + relProd.id;
+            cardDiv.innerHTML = `
+              <div class="product-card-image-wrapper">
+                <a href="product.html?id=${relProd.id}"><img alt="${relProd.title}" src="${relProd.mainImage}"/></a>
+                <div class="product-hover-actions">
+                  <button class="btn-hover-bag font-label-lg" id="add-to-bag-${relProd.id}">ADD TO BAG</button>
+                  <a class="btn-hover-details font-label-lg" href="product.html?id=${relProd.id}">VIEW DETAILS</a>
+                </div>
+              </div>
+              <p class="product-card-category font-label-sm" style="color: var(--color-text-muted); margin-bottom: 4px;">${relProd.tagLine}</p>
+              <h4 class="product-card-title font-label-lg" style="margin-bottom: 8px;"><a href="product.html?id=${relProd.id}" style="text-decoration: none; color: inherit;">${relProd.title}</a></h4>
+              <p class="product-card-price font-body-md" style="font-weight: 700;">${relProd.priceStr}</p>
+            `;
+
+            // Add to bag click handler
+            cardDiv.querySelector(".btn-hover-bag").addEventListener("click", () => {
+              const isWatch = relProd.price > 300;
+              const defaultSize = isWatch ? "41mm" : "US 9";
+              const defaultColor = isWatch ? "Standard" : "Default";
+
+              const cartItem = {
+                id: relProd.id,
+                title: relProd.title,
+                price: relProd.price,
+                priceStr: relProd.priceStr,
+                image: relProd.mainImage,
+                category: relProd.tagLine,
+                color: defaultColor,
+                size: defaultSize,
+                quantity: 1
+              };
+
+              let cart = loadCart();
+              const existingIdx = cart.findIndex(item => item.id === cartItem.id && item.color === cartItem.color && item.size === cartItem.size);
+              if (existingIdx > -1) {
+                cart[existingIdx].quantity += 1;
+              } else {
+                cart.push(cartItem);
+              }
+              saveCart(cart);
+              renderCart(); // refresh listing immediately on cart page!
+
+              showToast(`${relProd.title} added to bag.`);
+            });
+
+            crossSellGrid.appendChild(cardDiv);
+          });
+        })
+        .catch(err => {
+          console.error("Error loading recommendations:", err);
+          crossSellGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--color-text-muted);">Could not load recommendations.</div>`;
+        });
+
+      // Basic Search Redirection
+      const navSearch = document.getElementById("nav-search-input");
+      navSearch.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const query = navSearch.value.trim().toLowerCase();
+          if (query.includes("shoe") || query.includes("runner") || query.includes("footwear") || query.includes("trainer")) {
+            window.location.href = "footwear.html?search=" + encodeURIComponent(query);
+          } else if (query.includes("watch") || query.includes("time") || query.includes("chrono") || query.includes("auto")) {
+            window.location.href = "watches.html?search=" + encodeURIComponent(query);
+          } else {
+            alert("Search query did not match specific categories. Try searching 'shoes' or 'watches'.");
+          }
+        }
+      });
+
+      // Initialize
+      renderCart();
+    });
+  </script>
+</body>
+</html>

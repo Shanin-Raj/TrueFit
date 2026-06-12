@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  
+  <!-- SEO Tags -->
+  <title>TRUE FIT | Precision Footwear &amp; Timepieces</title>
+  <meta name="description" content="Engineering superior performance through the intersection of advanced biomechanics and high-luxury horological design. Experience the new standard in footwear and watches."/>
+  
+  <!-- Font and Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Preloader Screen -->
+  <div id="preloader">
+    <div class="preloader-content">
+      <img class="preloader-logo" src="Truefit_Logo.jpg" alt="TRUE FIT Logo"/>
+      <div class="preloader-status" id="preloader-status">INITIALIZING SYSTEM... 0%</div>
+      <div class="preloader-bar-bg">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-left">
+      <a class="logo-link" href="index.html" id="nav-logo">
+        <img alt="TRUE FIT Logo" src="Truefit_Logo.jpg"/>
+      </a>
+      <ul class="nav-menu">
+        <li><a class="nav-link active" href="index.html" id="nav-link-home">New Arrivals</a></li>
+        <li><a class="nav-link" href="footwear.html" id="nav-link-footwear">Footwear</a></li>
+        <li><a class="nav-link" href="watches.html" id="nav-link-watches">Watches</a></li>
+        <li><a class="nav-link" href="shop.html" id="nav-link-shop">Shop All</a></li>
+        <li><a class="nav-link" href="contact.html" id="nav-link-contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <span class="material-symbols-outlined">search</span>
+        <input placeholder="Search products..." type="text" id="nav-search-input">
+      </div>
+      <button class="material-symbols-outlined nav-icon" id="btn-account">person</button>
+      <a class="material-symbols-outlined nav-icon" href="cart.html" id="btn-cart" style="text-decoration: none;">shopping_bag</a>
+      <button class="material-symbols-outlined nav-icon menu-toggle" id="btn-menu-toggle">menu</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a class="mobile-nav-link" href="index.html" id="mob-link-home">New Arrivals</a>
+    <a class="mobile-nav-link" href="footwear.html" id="mob-link-footwear">Footwear</a>
+    <a class="mobile-nav-link" href="watches.html" id="mob-link-watches">Watches</a>
+    <a class="mobile-nav-link" href="shop.html" id="mob-link-shop">Shop All</a>
+    <a class="mobile-nav-link" href="contact.html" id="mob-link-contact">Contact</a>
+  </div>
+
+  <main>
+    <!-- Interactive Hero Section (Watch-to-Shoe Scroll Transition) -->
+    <section class="hero-scroll-track" id="hero-track">
+      <div class="hero-sticky">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-overlay-gradient"></div>
+        <div class="hero-content container">
+          <div class="hero-content-wrapper">
+            <!-- Slide 1: Watch focus -->
+            <div class="text-slide active" id="slide-1">
+              <h1 class="font-display-lg">Precision Caliber</h1>
+              <p class="font-body-lg">Swiss-inspired luxury timepieces engineered with astronomical accuracy. Experience 0.01mm mechanical tolerances designed for the uncompromising.</p>
+              <div class="flex-actions">
+                <a class="btn-primary" href="#trending">DISCOVER TIMEPIECES</a>
+              </div>
+            </div>
+            <!-- Slide 2: Morph Transition -->
+            <div class="text-slide" id="slide-2">
+              <h1 class="font-display-lg">The Synapse</h1>
+              <p class="font-body-lg">Where high-luxury horology meets advanced biomechanical engineering. A unified philosophy of structural precision, movement, and design.</p>
+              <div class="flex-actions">
+                <a class="btn-primary" href="#story">OUR PHILOSOPHY</a>
+              </div>
+            </div>
+            <!-- Slide 3: Shoe focus -->
+            <div class="text-slide" id="slide-3">
+              <h1 class="font-display-lg">Move with Precision</h1>
+              <p class="font-body-lg">Engineering superior performance footwear through the lens of extreme Swiss craftsmanship. Aerodynamic lines and high-performance biomechanics.</p>
+              <div class="flex-actions">
+                <a class="btn-primary" href="#trending">SHOP FOOTWEAR</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Categories Section -->
+    <section class="featured-section" id="featured">
+      <div class="container">
+        <div class="featured-grid">
+          <!-- Footwear category -->
+          <div class="featured-card" id="card-footwear">
+            <img alt="The Footwear Collection" src="Nike sb.png"/>
+            <div class="featured-card-overlay"></div>
+            <div class="featured-card-content">
+              <span class="featured-card-tag font-label-sm">ESTD. 2024</span>
+              <h2 class="font-headline-lg featured-card-title">THE FOOTWEAR COLLECTION</h2>
+              <a class="btn-secondary" href="footwear.html">EXPLORE</a>
+            </div>
+          </div>
+          <!-- Timepiece category -->
+          <div class="featured-card" id="card-watches">
+            <img alt="The Timepiece Series" src="Rolex datejust 41.png"/>
+            <div class="featured-card-overlay"></div>
+            <div class="featured-card-content">
+              <span class="featured-card-tag font-label-sm">LIMITED EDITION</span>
+              <h2 class="font-headline-lg featured-card-title">THE TIMEPIECE SERIES</h2>
+              <a class="btn-secondary" href="watches.html">DISCOVER</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Now Product Grid -->
+    <section class="trending-section" id="trending">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-title">
+            <h3 class="font-headline-md">TRENDING NOW</h3>
+            <div class="section-header-line"></div>
+          </div>
+          <a class="section-header-link font-label-lg" href="shop.html">VIEW ALL PRODUCTS</a>
+        </div>
+        
+        <div class="product-grid">
+          <!-- Product 1 -->
+          <div class="product-card" id="product-1">
+            <div class="product-card-image-wrapper">
+              <span class="product-card-badge font-label-sm">NEW COLLAB</span>
+              <a href="product.html?id=travis-scott-jordan-1-low"><img alt="JORDAN 1 RETRO LOW X TRAVIS SCOTT" src="Product image/shoes/Air Jordan 1 Low x Travis scott (1).jpg"/></a>
+              <div class="product-hover-actions">
+                <button class="btn-hover-bag font-label-lg" id="add-to-bag-1">ADD TO BAG</button>
+                <a class="btn-hover-details font-label-lg" href="product.html?id=travis-scott-jordan-1-low">VIEW DETAILS</a>
+              </div>
+            </div>
+            <p class="product-card-category font-label-sm">FOOTWEAR</p>
+            <h4 class="product-card-title font-label-lg"><a href="product.html?id=travis-scott-jordan-1-low" style="text-decoration: none; color: inherit;">JORDAN 1 RETRO LOW X TRAVIS SCOTT</a></h4>
+            <p class="product-card-price font-body-md">$155.00</p>
+          </div>
+          <!-- Product 2 -->
+          <div class="product-card" id="product-2">
+            <div class="product-card-image-wrapper">
+              <span class="product-card-badge bestseller font-label-sm">GRAIL</span>
+              <a href="product.html?id=rolex-daytona"><img alt="ROLEX COSMOGRAPH DAYTONA" src="Product image/Watch/Rolex Cosmograph Daytona.jpg"/></a>
+              <div class="product-hover-actions">
+                <button class="btn-hover-bag font-label-lg" id="add-to-bag-2">ADD TO BAG</button>
+                <a class="btn-hover-details font-label-lg" href="product.html?id=rolex-daytona">VIEW DETAILS</a>
+              </div>
+            </div>
+            <p class="product-card-category font-label-sm">TIMEPIECE</p>
+            <h4 class="product-card-title font-label-lg"><a href="product.html?id=rolex-daytona" style="text-decoration: none; color: inherit;">ROLEX COSMOGRAPH DAYTONA</a></h4>
+            <p class="product-card-price font-body-md">$14,800.00</p>
+          </div>
+          <!-- Product 3 -->
+          <div class="product-card" id="product-3">
+            <div class="product-card-image-wrapper">
+              <span class="product-card-badge bestseller font-label-sm">LIMITED</span>
+              <a href="product.html?id=asics-naruto-shippuden"><img alt="ASICS GEL-NYC X NARUTO SHIPPUDEN" src="Product image/shoes/Asics X Naruto Shippuden.jpeg"/></a>
+              <div class="product-hover-actions">
+                <button class="btn-hover-bag font-label-lg" id="add-to-bag-3">ADD TO BAG</button>
+                <a class="btn-hover-details font-label-lg" href="product.html?id=asics-naruto-shippuden">VIEW DETAILS</a>
+              </div>
+            </div>
+            <p class="product-card-category font-label-sm">FOOTWEAR</p>
+            <h4 class="product-card-title font-label-lg"><a href="product.html?id=asics-naruto-shippuden" style="text-decoration: none; color: inherit;">ASICS GEL-NYC X NARUTO SHIPPUDEN</a></h4>
+            <p class="product-card-price font-body-md">$190.00</p>
+          </div>
+          <!-- Product 4 -->
+          <div class="product-card" id="product-4">
+            <div class="product-card-image-wrapper">
+              <span class="product-card-badge font-label-sm">CLASSIC</span>
+              <a href="product.html?id=cartier-santos-dumont"><img alt="CARTIER SANTOS-DUMONT" src="Product image/Watch/Cartier Santos-Dumont.jpg"/></a>
+              <div class="product-hover-actions">
+                <button class="btn-hover-bag font-label-lg" id="add-to-bag-4">ADD TO BAG</button>
+                <a class="btn-hover-details font-label-lg" href="product.html?id=cartier-santos-dumont">VIEW DETAILS</a>
+              </div>
+            </div>
+            <p class="product-card-category font-label-sm">TIMEPIECE</p>
+            <h4 class="product-card-title font-label-lg"><a href="product.html?id=cartier-santos-dumont" style="text-decoration: none; color: inherit;">CARTIER SANTOS-DUMONT</a></h4>
+            <p class="product-card-price font-body-md">$7,200.00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section class="brand-story-section" id="story">
+      <div class="container">
+        <div class="brand-story-grid">
+          <div class="brand-story-content" id="brand-story-text-container">
+            <img class="brand-story-symbol" alt="TRUE FIT Symbol" src="Truefit_Logo.jpg"/>
+            <h2 class="font-headline-lg brand-story-title">ENGINEERED FOR THE UNCOMPROMISING</h2>
+            <p class="font-body-lg brand-story-text">Founded in 2024, TRUE FIT was born from a singular obsession: the mathematical pursuit of perfection. By applying the rigorous standards of Swiss horology to the biomechanics of footwear, we create products that move as precisely as they measure time.</p>
+            <div class="brand-story-stats">
+              <div>
+                <p class="stat-item-number">2024</p>
+                <p class="stat-item-label font-label-sm uppercase tracking-widest">ESTABLISHED</p>
+              </div>
+              <div>
+                <p class="stat-item-number">0.01mm</p>
+                <p class="stat-item-label font-label-sm uppercase tracking-widest">PRECISION TOLERANCE</p>
+              </div>
+            </div>
+          </div>
+          <div class="brand-story-image-wrapper" id="brand-story-image-container">
+            <div class="brand-story-image-bg"></div>
+            <img class="brand-story-image" alt="Horological precision structural integrity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBezSjNooei-JdSW2PAkHCDvKoikeiAkPGwo32DElDz2vges6sn_C0JLBSaHgmdpz4_eLba4Ma_HL6gfxgnMY_ZGBu99Itd_XImTuQcIP5jg59-ewhhUISpCBNKxsXP5-ZJYUm9k_jcU2TFTNVW7RNtMnsGqRzgPpapSs0zwgg5jnf61snOmIWUd0hs8hfYiC-AAy-OsCira6AGMGuNrfQcWez7ib3vHIfN1NOLBWOBN59JxlnRq1XNTnwfi4fVX2YNSCoySBvR4U"/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA Section -->
+    <section class="newsletter-section" id="newsletter">
+      <div class="container">
+        <div class="newsletter-content">
+          <h3 class="font-headline-lg newsletter-title">JOIN THE INNER CIRCLE</h3>
+          <p class="font-body-md newsletter-subtitle">Be the first to receive exclusive access to our limited-release drops and technical innovations.</p>
+          <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+            <input class="newsletter-input" placeholder="EMAIL ADDRESS" required="" type="email" id="newsletter-email"/>
+            <button class="newsletter-submit" type="submit" id="btn-subscribe">SUBSCRIBE</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer" id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="footer-logo" alt="TRUE FIT Logo" src="Truefit_Logo.jpg"/>
+          <p class="font-label-sm footer-brand-text">Defining the next era of precision-engineered performance footwear and high-luxury timepieces.</p>
+        </div>
+        <div class="footer-links-col">
+          <p class="font-label-lg footer-links-title">SHOP</p>
+          <ul class="footer-links-list">
+            <li><a class="footer-link font-label-sm" href="shop.html">Shop All</a></li>
+            <li><a class="footer-link font-label-sm" href="footwear.html">Footwear</a></li>
+            <li><a class="footer-link font-label-sm" href="watches.html">Watches</a></li>
+            <li><a class="footer-link font-label-sm" href="index.html">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <p class="font-label-lg footer-links-title">COMPANY</p>
+          <ul class="footer-links-list">
+            <li><a class="footer-link font-label-sm" href="#story">About Us</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Sustainability</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <p class="font-label-lg footer-links-title">SUPPORT</p>
+          <ul class="footer-links-list">
+            <li><a class="footer-link font-label-sm" href="#">Contact Us</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Shipping &amp; Returns</a></li>
+            <li><a class="footer-link font-label-sm" href="#">Warranty</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="font-label-sm">© 2026 TRUE FIT. ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script for Page Interactions and Canvas Animation -->
+  <script src="main.js"></script>
+</body>
+</html>
