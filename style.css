@@ -1661,4 +1661,29 @@ main {
     width: 100%;
     height: 240px;
   }
+  /* Touchscreen visibility for product card action buttons */
+  .product-hover-actions {
+    transform: translateY(0) !important;
+    opacity: 0.95;
+  }
+  .product-hover-actions button,
+  .product-hover-actions a {
+    padding: 10px 8px !important;
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .product-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .font-display-lg {
+    font-size: 38px !important;
+  }
+  .font-headline-lg {
+    font-size: 28px !important;
+  }
 }

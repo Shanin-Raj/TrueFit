@@ -282,6 +282,35 @@
     .btn-danger:hover {
       background: #cc0000;
     }
+
+    /* Responsive overrides for Admin Portal */
+    @media (max-width: 900px) {
+      .preset-container {
+        grid-template-columns: 1fr;
+      }
+      .preset-sidebar {
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--color-surface-container);
+      }
+      .preset-editor {
+        padding: 24px;
+      }
+      .admin-tab-bar {
+        padding: 0 16px !important;
+      }
+      .admin-tab {
+        padding: 20px 16px !important;
+      }
+      #orders-dashboard, #admins-dashboard {
+        padding: 24px !important;
+      }
+      #admins-dashboard > div {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -319,7 +348,13 @@
 
   <main style="padding-top: 0px;">
     
-    <div class="preset-container">
+    <div class="admin-tab-bar" style="display: flex; background: var(--color-surface); border-bottom: 1px solid var(--color-surface-container); padding: 0 48px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; white-space: nowrap;">
+      <button class="admin-tab active" data-tab="products" style="padding: 24px 32px; background: transparent; border: none; font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-primary); cursor: pointer; border-bottom: 3px solid var(--color-electric-blue); outline: none; flex-shrink: 0; white-space: nowrap;">Products Database</button>
+      <button class="admin-tab" data-tab="orders" style="padding: 24px 32px; background: transparent; border: none; font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); cursor: pointer; border-bottom: 3px solid transparent; outline: none; flex-shrink: 0; white-space: nowrap;">WhatsApp Orders</button>
+      <button class="admin-tab" data-tab="admins" style="padding: 24px 32px; background: transparent; border: none; font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); cursor: pointer; border-bottom: 3px solid transparent; outline: none; flex-shrink: 0; white-space: nowrap;">Admin Router Queue</button>
+    </div>
+    
+    <div id="products-dashboard" class="preset-container">
       
       <!-- Left Sidebar: Products List -->
       <aside class="preset-sidebar">
@@ -442,6 +477,73 @@
       </section>
 
     </div>
+
+    <!-- Orders Dashboard Section -->
+    <section id="orders-dashboard" style="display: none; padding: 48px; min-height: 80vh; background: var(--color-background-alt);">
+      <div style="background: white; border: 1px solid var(--color-surface-container); padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+        <h3 class="font-headline-sm" style="margin-bottom: 24px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-primary); border-bottom: 1px solid var(--color-surface-container); padding-bottom: 12px;">Logged WhatsApp Orders</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 13px; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--color-surface-container); color: var(--color-primary); font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">
+                <th style="padding: 16px;">Ref ID</th>
+                <th style="padding: 16px;">Date / Time</th>
+                <th style="padding: 16px;">Order Details</th>
+                <th style="padding: 16px;">Price</th>
+                <th style="padding: 16px;">Assigned Admin</th>
+                <th style="padding: 16px;">Promo / Note</th>
+                <th style="padding: 16px;">Status</th>
+                <th style="padding: 16px; text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admins Dashboard Section -->
+    <section id="admins-dashboard" style="display: none; padding: 48px; min-height: 80vh; background: var(--color-background-alt);">
+      <div style="display: grid; grid-template-columns: 1fr 380px; gap: 32px; max-width: 1200px; margin: 0 auto; align-items: start;">
+        
+        <!-- Admins List Table -->
+        <div style="background: white; border: 1px solid var(--color-surface-container); padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+          <h3 class="font-headline-sm" style="margin-bottom: 24px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-primary); border-bottom: 1px solid var(--color-surface-container); padding-bottom: 12px;">Active WhatsApp Queue</h3>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 13px; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--color-surface-container); color: var(--color-primary); font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">
+                  <th style="padding: 16px;">Position</th>
+                  <th style="padding: 16px;">WhatsApp Phone Number</th>
+                  <th style="padding: 16px;">Active Status</th>
+                  <th style="padding: 16px;">Queue Pointer</th>
+                  <th style="padding: 16px; text-align: right;">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="admins-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Admin Form -->
+        <div style="background: white; border: 1px solid var(--color-surface-container); padding: 32px; height: fit-content; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+          <h3 class="font-headline-sm" style="margin-bottom: 24px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-primary); border-bottom: 1px solid var(--color-surface-container); padding-bottom: 12px;">Add Admin to Queue</h3>
+          <form id="add-admin-form" onsubmit="event.preventDefault();">
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label for="new-admin-number" style="font-family: var(--font-body); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 8px;">WhatsApp Number (with country code, no +)</label>
+              <input type="text" id="new-admin-number" placeholder="e.g. 919048424214" required style="background: var(--color-background-alt); border: 1px solid var(--color-surface-container); padding: 14px; width: 100%; font-family: var(--font-body); font-size: 14px; outline: none;" />
+              <p class="font-label-sm" style="color: var(--color-text-muted); margin-top: 8px; line-height: 1.4;">Must be digits only, including the country prefix code (e.g. 91 for India, 1 for USA, 44 for UK).</p>
+            </div>
+            <button class="btn-primary" id="btn-submit-add-admin" style="width: 100%; padding: 16px; text-transform: uppercase; border: none; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; cursor: pointer;">Add to Queue</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
 
   </main>
 
@@ -858,6 +960,305 @@
               btnDelete.textContent = originalText;
             }, 2000);
           });
+      });
+
+      // ==========================================
+      // WHATSAPP ORDERS & ADMINS ROUTER DASHBOARD
+      // ==========================================
+
+      let globalAdmins = [];
+      let globalCurrentIndex = 0;
+
+      // 1. Tab Bar Navigation
+      const tabs = document.querySelectorAll(".admin-tab");
+      const productsDashboard = document.getElementById("products-dashboard");
+      const ordersDashboard = document.getElementById("orders-dashboard");
+      const adminsDashboard = document.getElementById("admins-dashboard");
+
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          tabs.forEach(t => {
+            t.classList.remove("active");
+            t.style.color = "var(--color-text-muted)";
+            t.style.borderBottomColor = "transparent";
+          });
+          tab.classList.add("active");
+          tab.style.color = "var(--color-primary)";
+          tab.style.borderBottomColor = "var(--color-electric-blue)";
+
+          const target = tab.dataset.tab;
+          
+          // Hide all
+          productsDashboard.style.display = "none";
+          ordersDashboard.style.display = "none";
+          adminsDashboard.style.display = "none";
+
+          if (target === "products") {
+            productsDashboard.style.display = "grid";
+          } else if (target === "orders") {
+            ordersDashboard.style.display = "block";
+            loadOrders();
+          } else if (target === "admins") {
+            adminsDashboard.style.display = "grid";
+            loadAdmins();
+          }
+        });
+      });
+
+      // 2. Fetch and render orders
+      function loadOrders() {
+        const tbody = document.getElementById("orders-table-body");
+        tbody.innerHTML = `<tr><td colspan="8" style="padding: 24px; text-align: center; color: var(--color-text-muted);">Loading orders...</td></tr>`;
+
+        fetch(API_BASE + "/api/orders", {
+          headers: {
+            "x-admin-passcode": adminPasscode
+          }
+        })
+          .then(res => {
+            if (!res.ok) throw new Error("Could not load orders");
+            return res.json();
+          })
+          .then(orders => {
+            // Sort by timestamp desc
+            orders.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            tbody.innerHTML = "";
+
+            if (orders.length === 0) {
+              tbody.innerHTML = `<tr><td colspan="8" style="padding: 24px; text-align: center; color: var(--color-text-muted);">No orders found.</td></tr>`;
+              return;
+            }
+
+            orders.forEach(order => {
+              const tr = document.createElement("tr");
+              tr.style.borderBottom = "1px solid var(--color-surface-container)";
+              
+              // Date format
+              const dateStr = new Date(order.timestamp).toLocaleString("en-US", {
+                month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+              });
+
+              // Order Details HTML
+              let detailsHTML = "";
+              if (order.type === "cart") {
+                detailsHTML = `<div style="font-weight: 600; text-transform: uppercase;">Shopping Bag Checkout</div>`;
+                order.items.forEach(item => {
+                  detailsHTML += `<div style="font-size: 11px; color: var(--color-text-muted); margin-top: 2px;">• ${item.title} (${item.color}/${item.size}) x ${item.quantity}</div>`;
+                });
+              } else {
+                detailsHTML = `<div style="font-weight: 600; text-transform: uppercase;">${order.productTitle}</div>` +
+                             `<div style="font-size: 11px; color: var(--color-text-muted);">Size: ${order.size} | Color: ${order.color}</div>`;
+              }
+
+              const priceStr = order.type === "cart" ? order.totalPriceStr : order.priceStr;
+
+              // Promo / Note HTML
+              const promoCodeHTML = order.promoCode && order.promoCode !== "N/A" 
+                ? `<span style="display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 6px; font-weight: 700; font-size: 10px; margin-bottom: 4px;">CODE: ${order.promoCode}</span>` 
+                : "";
+              const noteTextHTML = order.customerNote && order.customerNote !== "None" 
+                ? `<div style="font-size: 11px; color: var(--color-text-muted); max-width: 180px; word-wrap: break-word;">${order.customerNote}</div>` 
+                : `<span style="color: #ccc;">—</span>`;
+
+              // Status badge
+              let badgeColor = "#eab308"; // yellow
+              if (order.status === "confirmed") badgeColor = "var(--color-electric-blue)";
+              else if (order.status === "shipped") badgeColor = "#6366f1"; // indigo
+              else if (order.status === "done") badgeColor = "#22c55e"; // green
+
+              const statusBadgeHTML = `<span style="display: inline-block; background: ${badgeColor}; color: white; padding: 4px 8px; font-weight: 700; font-size: 10px; text-transform: uppercase; border-radius: 2px;">${order.status}</span>`;
+
+              // Action buttons
+              let actionsHTML = "";
+              if (order.status === "pending") {
+                actionsHTML = `<button class="btn-primary" style="padding: 6px 12px; font-size: 11px; background: var(--color-electric-blue); border: none;" onclick="updateOrderStatus('${order.orderId}', 'confirmed')">Confirm</button>`;
+              } else if (order.status === "confirmed") {
+                actionsHTML = `<button class="btn-primary" style="padding: 6px 12px; font-size: 11px; background: #6366f1; border: none;" onclick="updateOrderStatus('${order.orderId}', 'shipped')">Ship</button>`;
+              } else if (order.status === "shipped") {
+                actionsHTML = `<button class="btn-primary" style="padding: 6px 12px; font-size: 11px; background: #22c55e; border: none;" onclick="updateOrderStatus('${order.orderId}', 'done')">Complete</button>`;
+              } else {
+                actionsHTML = `<span style="color: var(--color-text-muted); font-size: 11px;">Completed</span>`;
+              }
+
+              tr.innerHTML = `
+                <td style="padding: 16px; font-weight: 700; color: var(--color-primary);">${order.orderId}</td>
+                <td style="padding: 16px; color: var(--color-text-muted); white-space: nowrap;">${dateStr}</td>
+                <td style="padding: 16px;">${detailsHTML}</td>
+                <td style="padding: 16px; font-weight: 700;">${priceStr}</td>
+                <td style="padding: 16px; font-family: monospace; letter-spacing: 0.05em;">${order.assignedAdmin}</td>
+                <td style="padding: 16px;">${promoCodeHTML} ${noteTextHTML}</td>
+                <td style="padding: 16px;">${statusBadgeHTML}</td>
+                <td style="padding: 16px; text-align: right;">${actionsHTML}</td>
+              `;
+              tbody.appendChild(tr);
+            });
+          })
+          .catch(err => {
+            console.error(err);
+            tbody.innerHTML = `<tr><td colspan="8" style="padding: 24px; text-align: center; color: #ff3333;">Failed to load orders.</td></tr>`;
+          });
+      }
+
+      window.updateOrderStatus = function(orderId, newStatus) {
+        fetch(API_BASE + `/api/orders/${orderId}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-passcode": adminPasscode
+          },
+          body: JSON.stringify({ status: newStatus })
+        })
+          .then(res => {
+            if (!res.ok) throw new Error("Failed to update status");
+            return res.json();
+          })
+          .then(() => {
+            showGlobalNotification(`Order ${orderId} status updated to ${newStatus}.`);
+            loadOrders();
+          })
+          .catch(err => {
+            console.error(err);
+            alert("Error updating order status.");
+          });
+      };
+
+      // 3. Fetch and render admins
+      function loadAdmins() {
+        const tbody = document.getElementById("admins-table-body");
+        tbody.innerHTML = `<tr><td colspan="5" style="padding: 24px; text-align: center; color: var(--color-text-muted);">Loading admins...</td></tr>`;
+
+        fetch(API_BASE + "/api/admins", {
+          headers: {
+            "x-admin-passcode": adminPasscode
+          }
+        })
+          .then(res => {
+            if (!res.ok) throw new Error("Could not load admins");
+            return res.json();
+          })
+          .then(data => {
+            globalAdmins = data.admins || [];
+            globalCurrentIndex = data.currentIndex || 0;
+            renderAdminsTable();
+          })
+          .catch(err => {
+            console.error(err);
+            tbody.innerHTML = `<tr><td colspan="5" style="padding: 24px; text-align: center; color: #ff3333;">Failed to load admins configuration.</td></tr>`;
+          });
+      }
+
+      function renderAdminsTable() {
+        const tbody = document.getElementById("admins-table-body");
+        tbody.innerHTML = "";
+
+        if (globalAdmins.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" style="padding: 24px; text-align: center; color: var(--color-text-muted);">No admins configured. Add one below.</td></tr>`;
+          return;
+        }
+
+        globalAdmins.forEach((admin, idx) => {
+          const tr = document.createElement("tr");
+          tr.style.borderBottom = "1px solid var(--color-surface-container)";
+
+          // Position badge
+          const posHTML = `<span style="font-weight: 700; color: var(--color-text-muted); font-size: 12px;">#${idx + 1}</span>`;
+
+          // Active switch checkbox
+          const activeToggleHTML = `
+            <label style="position: relative; display: inline-block; width: 44px; height: 22px;">
+              <input type="checkbox" ${admin.active ? "checked" : ""} onchange="toggleAdminActive(${idx})" style="opacity: 0; width: 0; height: 0;" id="admin-active-chk-${idx}" />
+              <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: ${admin.active ? "var(--color-electric-blue)" : "#ccc"}; transition: .2s; border-radius: 22px;"></span>
+            </label>
+          `;
+
+          // Queue Pointer highlighting
+          const isPointer = idx === globalCurrentIndex;
+          const pointerHTML = isPointer 
+            ? `<span style="display: inline-block; background: #ecfdf5; color: #047857; border: 1px solid #10b981; padding: 4px 10px; font-weight: 800; font-size: 10px; border-radius: 99px;">👈 NEXT IN QUEUE</span>` 
+            : `<span style="color: #ccc; font-size: 11px;">Waiting</span>`;
+
+          // Remove button
+          const removeHTML = `<button class="btn-icon-delete" onclick="removeAdmin(${idx})"><span class="material-symbols-outlined" style="font-size: 20px;">delete</span></button>`;
+
+          tr.innerHTML = `
+            <td style="padding: 16px;">${posHTML}</td>
+            <td style="padding: 16px; font-family: monospace; letter-spacing: 0.05em; font-weight: 700; font-size: 14px;">${admin.number}</td>
+            <td style="padding: 16px;">${activeToggleHTML}</td>
+            <td style="padding: 16px;">${pointerHTML}</td>
+            <td style="padding: 16px; text-align: right;">${removeHTML}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      window.toggleAdminActive = function(idx) {
+        globalAdmins[idx].active = !globalAdmins[idx].active;
+        saveAdminsConfig();
+      };
+
+      window.removeAdmin = function(idx) {
+        if (!confirm("Are you sure you want to remove this admin number from queue?")) return;
+        globalAdmins.splice(idx, 1);
+        
+        // Correct index if out of bounds
+        if (globalCurrentIndex >= globalAdmins.length) {
+          globalCurrentIndex = 0;
+        }
+        
+        saveAdminsConfig();
+      };
+
+      function saveAdminsConfig() {
+        fetch(API_BASE + "/api/admins", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-passcode": adminPasscode
+          },
+          body: JSON.stringify({
+            admins: globalAdmins,
+            currentIndex: globalCurrentIndex
+          })
+        })
+          .then(res => {
+            if (!res.ok) throw new Error("Could not save configuration");
+            return res.json();
+          })
+          .then(data => {
+            globalAdmins = data.adminsData.admins;
+            globalCurrentIndex = data.adminsData.currentIndex;
+            showGlobalNotification("Admin configuration saved.");
+            renderAdminsTable();
+          })
+          .catch(err => {
+            console.error(err);
+            alert("Error saving admin configuration.");
+          });
+      }
+
+      // Add Admin Form click
+      document.getElementById("btn-submit-add-admin").addEventListener("click", () => {
+        const input = document.getElementById("new-admin-number");
+        const val = input.value.trim().replace(/[^0-9]/g, "");
+
+        if (!val) {
+          alert("Please enter a valid digits-only phone number.");
+          return;
+        }
+
+        // Check duplicate
+        if (globalAdmins.some(a => a.number === val)) {
+          alert("This phone number is already in the queue.");
+          return;
+        }
+
+        globalAdmins.push({
+          number: val,
+          active: true
+        });
+
+        input.value = "";
+        saveAdminsConfig();
       });
 
       function showGlobalNotification(msg) {
